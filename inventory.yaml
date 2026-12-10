@@ -1,12 +1,8 @@
 
 all:
-
   children:
-
     routers:
-
       hosts:
-
         R1:
 
           ansible_host: "10.0.137.186"
@@ -14,48 +10,25 @@ all:
 
 
     switches:
-
       hosts:
-
         CORE:
-
           ansible_host: "10.0.137.171"
-
         S1:
-
           ansible_host: "10.0.137.26"
-
         S2:
-
           ansible_host: "10.0.137.75"
-
         S3:
-
           ansible_host: "10.0.137.74"
-
         S4:
-
           ansible_host: "10.0.137.219"
-
         S5:
-
           ansible_host: "10.0.137.124"
 
-
-
   vars:
-
     ansible_user: adin
-
     ansible_password: "123"
-
     ansible_become: true
-
     ansible_become_method: enable
-
     ansible_become_password: "123"
-
     ansible_connection: ansible.netcommon.network_cli
-
     ansible_network_os: cisco.ios.ios
-
