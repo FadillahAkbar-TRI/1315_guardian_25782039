@@ -22,7 +22,7 @@ all:
         S4:
           ansible_host: "10.0.137.219"
         S5:
-          ansible_host: "10.0.137.124"
+          ansible_host: "10.0.137.123"
 
   vars:
     ansible_user: adin
