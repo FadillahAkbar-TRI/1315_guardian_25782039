@@ -48,5 +48,37 @@ Every **15 seconds**, `guardian.py` executes the following closed-loop workflow:
 ## 🚀 Usage
 
 1. **Provision / verify idempotency (baseline):**
-   ```bash
-   ansible-playbook deploy_golden.yaml -v
+
+```bash
+ansible-playbook deploy_golden.yaml -v
+```
+
+*(A 2nd run must return `changed=0` on all 7 devices.)*
+
+2. **Start the self-healing guardian:**
+
+```bash
+python3 guardian.py
+```
+
+3. **Run the escalation test (simulated playbook failure):**
+
+```bash
+python3 -c "import guardian; guardian.PLAYBOOK='x.yaml'; guardian.main()"
+```
+
+---
+
+## 🛠️ Tech Stack
+
+* **Languages & Libraries:** Python 3, `Netmiko`, `PyYAML`, `concurrent.futures` (`ThreadPoolExecutor`), `subprocess`
+* **Automation & IaC:** Ansible (`cisco.ios.ios_interfaces`, `cisco.ios.ios_config`)
+* **Lab Environment:** PNETLab (Cisco IOSv / IOL), Docker (`NAC-039`), `syslog-ng`
+
+---
+
+## 👤 Author
+
+**Fadillah Akbar** (`25782039`)  
+D-IV Teknologi Rekayasa Internet — Politeknik Negeri Lampung  
+GitHub: [@FadillahAkbar-TRI](https://github.com/FadillahAkbar-TRI)
